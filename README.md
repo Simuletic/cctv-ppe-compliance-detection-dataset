@@ -1,6 +1,8 @@
-# CCTV Construction PPE Compliance Detection Dataset: free sample (CCTV, YOLO + COCO)
+# Construction PPE compliance detection dataset for YOLO and COCO
 
-**Detect PPE violations, not just PPE.** Synthetic fixed-CCTV images of workers whose hard hats, hi-vis vests and gloves are worn correctly, worn wrongly or missing, with YOLO and COCO boxes in 9 classes: 200 free images here, 1,000 in the full dataset.
+This sample contains 200 synthetic CCTV images and nine YOLO and COCO classes. It separates hard hats and vests worn incorrectly from equipment that is missing. Of the 200 scenes, 150 show a violation and 50 show compliant workers.
+
+[Compare the 1,000-image release and licence options](https://simuletic.com/datasets/cctv-ppe-compliance-detection-dataset?utm_source=github&utm_medium=referral&utm_campaign=ppe_compliance_detection&utm_content=overview) · [Sample licence](LICENSE) · [Run the notebook](notebooks/quickstart.ipynb)
 
 ![Six synthetic CCTV images of workers on construction sites, in warehouses and workshops, 4 by day and 2 in night infrared, with YOLO boxes: green for PPE worn correctly, red and orange for violations (hard hat worn wrongly or held, no hard hat, vest open or at the waist, no hi-vis vest, bare hands)](assets/hero_grid.jpg)
 
@@ -10,11 +12,9 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Simuletic/cctv-ppe-compliance-detection-dataset/blob/main/notebooks/quickstart.ipynb) [![Licence: CC BY-NC 4.0](https://img.shields.io/badge/licence-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE) [![Full dataset: 1,000 images](https://img.shields.io/badge/full%20dataset-1%2C000%20images-0a7cff.svg)](https://simuletic.com/datasets/cctv-ppe-compliance-detection-dataset?utm_source=github&utm_medium=readme&utm_campaign=cctv-ppe-compliance-detection-dataset)
 
-This free sample has 200 synthetic CCTV images for **PPE detection, hard hat detection and safety vest detection**, with bounding boxes in **YOLO and COCO** format. 150 images show at least one violation and 50 show only compliant workers. Made by [Simuletic](https://simuletic.com/?utm_source=github&utm_medium=readme&utm_campaign=cctv-ppe-compliance-detection-dataset), which builds synthetic CCTV datasets for computer vision.
+A worker holding a hard hat can have a `hardhat_wrong` annotation. A worker with no hard hat uses `no_hardhat`. Review both errors separately. The glove classes distinguish present and absent.
 
-The sample has the same classes, label rules and folder layout as the full [CCTV PPE Compliance Detection Dataset (1,000 images)](https://simuletic.com/datasets/cctv-ppe-compliance-detection-dataset?utm_source=github&utm_medium=readme&utm_campaign=cctv-ppe-compliance-detection-dataset), so code you write for the sample runs unchanged on the full set.
-
-## Why compliance, not presence
+## How the sample labels compliance
 
 Most public PPE datasets label whether a hard hat or vest is in the picture, and many of their images are ground-level photos. A site camera has a different job: it looks down from a pole, wall or ceiling and has to tell whether the PPE is worn properly. This dataset labels the common ways it is not:
 
@@ -38,7 +38,7 @@ Correct PPE is labelled too (`hardhat`, `vest`, `gloves`), so a model learns the
 | Classes | 9: `person`, `hardhat`, `hardhat_wrong`, `no_hardhat`, `vest`, `vest_wrong`, `no_vest`, `gloves`, `no_gloves` | same |
 | Labels | YOLO `.txt` + COCO `.json` | same |
 | Resolution | 1672×941 and 1672×940 JPEG | same |
-| Licence | CC BY-NC 4.0 (non-commercial) | research ($149) or commercial ($590), one-time |
+| Licence | CC BY-NC 4.0 | Separate research or commercial terms |
 
 ## Classes and box counts
 
@@ -123,16 +123,11 @@ The images are fully synthetic: there are no real people, real sites or real inc
 - No model has been trained or benchmarked on this dataset yet, so this card makes no accuracy claims.
 - Synthetic images do not cover every camera, lens, compression artefact or site you will meet in deployment. Validate on your own footage, and for production combine synthetic and real data.
 
-## Get the full dataset
+## Related releases and evaluation
 
-The full **[CCTV PPE Compliance Detection Dataset](https://simuletic.com/datasets/cctv-ppe-compliance-detection-dataset?utm_source=github&utm_medium=readme&utm_campaign=cctv-ppe-compliance-detection-dataset)** has 1,000 images with the same 9 classes, labels and layout, as a single download. One-time licence: **research $149** (non-commercial, one lab or course) or **commercial $590** (one organisation; models you train are yours). Need other sites, cameras or PPE classes? See [custom data](https://simuletic.com/custom-data?utm_source=github&utm_medium=readme&utm_campaign=cctv-ppe-compliance-detection-dataset).
+[Review how PPE violations are labelled](https://simuletic.com/blog/ppe-compliance-detection-dataset?utm_source=github&utm_medium=referral&utm_campaign=ppe_compliance_detection&utm_content=guide). The [full Simuletic dataset](https://simuletic.com/datasets/cctv-ppe-compliance-detection-dataset?utm_source=github&utm_medium=referral&utm_campaign=ppe_compliance_detection&utm_content=licence) is licensed separately. Sign in for image licence prices or contact Simuletic about custom camera views. Video scope and pricing are confirmed by email.
 
-## More synthetic CCTV datasets from Simuletic
-
-- [CCTV Weapon Detection Dataset](https://github.com/Simuletic/cctv-weapon-dataset): free sample on GitHub · [full 1K](https://simuletic.com/datasets/cctv-weapon-detection-dataset?utm_source=github&utm_medium=readme&utm_campaign=cctv-ppe-compliance-detection-dataset)
-- [CCTV Knife Detection Dataset](https://github.com/Simuletic/cctv-knife-detection-dataset): free sample on GitHub · [full 1K](https://simuletic.com/datasets/cctv-knife-detection-dataset?utm_source=github&utm_medium=readme&utm_campaign=cctv-ppe-compliance-detection-dataset)
-- [CCTV Fall Detection Dataset](https://github.com/Simuletic/cctv-fall-detection-dataset): free sample on GitHub · [full 1K](https://simuletic.com/datasets/cctv-fall-incident-detection-dataset?utm_source=github&utm_medium=readme&utm_campaign=cctv-ppe-compliance-detection-dataset)
-- [All datasets](https://simuletic.com/datasets?utm_source=github&utm_medium=readme&utm_campaign=cctv-ppe-compliance-detection-dataset) · [Free samples on Hugging Face](https://huggingface.co/Simuletic) · [All GitHub repos](https://github.com/Simuletic)
+Use the supplied training and validation folders for the example. For a deployment decision, reserve independent footage from the intended camera setup.
 
 ## Licence
 
